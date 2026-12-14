@@ -61,8 +61,9 @@ on 1280x720/1024x768 laptop windows and anchor landing below the header. Preserv
 current mobile photos/natural wrapping rather than shrinking text.
 
 Use only public English editorial entries (visibility:public; missing/private
-excluded) and existing project/paper approval flags. The sole document exception
-is files/sangeon-jeon-cv.pdf, the approved3pagePDF linked as CV(as ofNovember2026).
+excluded) and existing project/paper approval flags. The document allowlist
+includes the approved3pageCV and the GRE email/phone-redacted report and original TOEIC certificate
+listed in src/lib/public-documents.mjs. Only the specifically owner-approved TOEIC original may be published.
 Retain only the used profileWebP; do not add unused portrait/source candidates.
 Do not generate old About/Research/CV/section-index/proposals aliases or public
 Korean routes/feeds.
@@ -77,7 +78,8 @@ Run npm run check. Deployment remains a separately authorized manual workflow.
 
 The approved three-page public CV includes BRIC Hanbitsa Recognition (Jul 2026)
 in Awards and Honors, with the official OCD-study feature link. Editable CV/Resume
-sources remain private and only the validated CV PDF is published.
+sources remain private; the CV and approved score reports are the
+only document downloads.
 
 DCC 2027 accepted full paper: gjxl: A GPU-Accelerated JPEG XL Encoder. Authors
 Yunho Cho, Sangeon Jeon in that order; no co-first mark or author links. Acceptance
@@ -92,3 +94,17 @@ absolute URLs, files, fragments and mailto/tel retain their normal behavior.
 Enforce this rule in rendered HTML middleware for private preview
 and public static builds, without browser JavaScript. Preserve existing rel tokens
 except opener; validate every built HTML page.
+
+## Home Languages (December 13, 2026)
+
+After Tech Stack, show Languages in English in both locales: Korean (Native),
+English (Full Professional; GRE, TOEIC), Japanese (Intermediate). No Chinese item
+or Hanja claim/link: owner withdrew this as the certificate is unavailable.
+Do not restore explanatory lines beneath Languages. Test dates/expiry may remain
+in link titles/accessible labels and the PDFs. Full Professional is self-reported.
+Link the owner-approved original TOEIC PDF byte-for-byte, with all its contents.
+GRE preserves both original pages and all information except the email and phone
+VALUES, which are permanently blacked out; retain 'Email:' and 'Phone:' labels.
+Owner expressly approved all remaining identifiers, photo and QR for display.
+The exact allowlist is src/lib/public-documents.mjs; never allow arbitrary PDFs.
+Downloads open in a new tab. No CV change or automatic coursework release.

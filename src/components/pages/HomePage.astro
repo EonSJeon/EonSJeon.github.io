@@ -75,6 +75,16 @@ const contents = [{ id: 'about', label: c.about }, { id: 'news', label: c.news }
             <h3 id="stack-heading">Tech Stack</h3>
             <dl><div><dt>{c.methods}</dt><dd><ul>{c.methodItems.map((item) => <li>{item}</li>)}</ul></dd></div><div><dt>{c.implementation}</dt><dd><ul>{c.implementationItems.map((item) => <li>{item}</li>)}</ul></dd></div></dl>
           </section>
+          <section class="home-languages" aria-labelledby="languages-heading" lang="en">
+            {/* 번역 금지: Languages 및 소유자가 지정한 언어·숙련도는 한영에서 영문으로 유지한다.
+                Proficiency is self-reported; linked historical scores do not certify this level. */}
+            <h3 id="languages-heading">Languages</h3>
+            <ul>
+              <li>Korean (Native)</li>
+              <li>English (Full Professional; <a href="/files/gre-score-report-redacted.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label={ko ? 'GRE 성적표, 이메일과 전화번호만 가린 사본, 2022년 8월 20일 응시, PDF, 새 탭에서 열림' : 'GRE score report, email and phone redacted, tested August 20, 2022, PDF, opens in a new tab'} title="GRE · August 20, 2022 · Email and phone redacted">GRE</a>, <a href="/files/toeic-score-certificate.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label={ko ? 'TOEIC 성적표 원본, 2024년 8월 4일 응시, 유효기간 2026년 8월 4일까지, PDF, 새 탭에서 열림' : 'TOEIC original score certificate, tested August 4, 2024, valid until August 4, 2026, PDF, opens in a new tab'} title="TOEIC · August 4, 2024 · Original certificate">TOEIC</a>)</li>
+              <li>Japanese (Intermediate)</li>
+            </ul>
+          </section>
         </div>
       </section>
       <nav class="home-contents" aria-label={c.contents}>{contents.map((item) => <a href={`#${item.id}`}>{item.label}</a>)}</nav>

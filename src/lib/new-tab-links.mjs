@@ -1,13 +1,14 @@
 import { parse, serializeOuter } from 'parse5';
+import { publicDocuments } from './public-documents.mjs';
 
-/** External HTTP(S) URLs and the owner-approved CV PDF open a new tab. */
+/** External HTTP(S) URLs and owner-approved document downloads open a new tab. */
 export function opensInNewTab(href) {
   const value = href?.trim();
   if (!value || value.startsWith('#')) return false;
   try {
     const url = new URL(value, 'https://eonsjeon.github.io/');
     return ['http:', 'https:'].includes(url.protocol) && (
-      url.origin !== 'https://eonsjeon.github.io' || url.pathname === '/files/sangeon-jeon-cv.pdf'
+      url.origin !== 'https://eonsjeon.github.io' || publicDocuments.has(url.pathname.slice(1))
     );
   } catch {
     return false;

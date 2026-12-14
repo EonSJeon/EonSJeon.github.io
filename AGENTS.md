@@ -10,7 +10,8 @@ source records; maintain exact authors/titles/statuses and responsive details.
 Generate only canonical pages; remove old section aliases and compatibility
 redirects. No public Korean routes/feeds, language switcher, independent HTML CV
 or Research explanations.
-The sole document download is the approved current files/sangeon-jeon-cv.pdf.
+Document downloads are limited to the current CV and GRE email/phone-redacted report and original TOEIC certificate
+in src/lib/public-documents.mjs; other originals must never be exported.
 
 Run npm run check for applicable changes. Do not push, deploy or trigger a release
 workflow until the owner explicitly authorizes that stage.

@@ -290,6 +290,8 @@ html[lang='ko'] .prose { line-height: 1.9; }
 .home-interests ul { display: flex; flex-wrap: wrap; gap: 3px 0; padding: 0; margin: 0; list-style: none; font-size: 13px; color: var(--muted); }
 .home-interests li:not(:last-child)::after { content: '·'; padding: 0 10px; color: var(--subtle); }
 .home-tech-stack { margin-top: 22px; }
+.home-languages { margin-top: 22px; }
+.home-languages ul { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; margin: 0; list-style: none; font-size: 13px; line-height: 1.7; color: var(--muted); }
 .home-tech-stack dl { margin: 0; }
 .home-tech-stack dl > div { display: grid; grid-template-columns: 115px minmax(0,1fr); gap: 12px; margin: 7px 0; }
 .home-tech-stack dt { font-size: 11px; color: var(--subtle); padding-top: 3px; }

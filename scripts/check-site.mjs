@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { opensInNewTab } from '../src/lib/new-tab-links.mjs';
+import { publicDocuments } from '../src/lib/public-documents.mjs';
 import { existsSync, statSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -91,7 +92,7 @@ async function validateOutput({ absentMarker } = {}) {
   for (const file of files) {
     const relative = path.relative(output, file).replaceAll(path.sep, '/');
     assert(!/(?:^|\/)(?:reference-private|CV-Resume|job applications|instructions|\.git)(?:\/|$)/i.test(relative), `Raw source directory in output: ${relative}`);
-    assert(relative === publicCVPDF || !/source-inventory|아이디어|\.(?:md|mdx|tex|sty|pdf|docx|zip|mbox|bundle)$/i.test(relative), `Private/source artifact in output: ${relative}`);
+    assert(publicDocuments.has(relative) || !/source-inventory|아이디어|\.(?:md|mdx|tex|sty|pdf|docx|zip|mbox|bundle)$/i.test(relative), `Private/source artifact in output: ${relative}`);
     assert(!/^documents\//i.test(relative), `Withdrawn document route in output: ${relative}`);
     assert(!/^(?:ko|about|research|publications|proposals|cv)(?:\/|$)/.test(relative), `Obsolete route directory remains: ${relative}`);
     if (/\.(?:html|xml|json|txt|js|css)$/i.test(relative)) {
